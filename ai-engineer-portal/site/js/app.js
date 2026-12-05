@@ -53,27 +53,37 @@
     angle: '<path d="M4 20h16M4 20 16 6M9 20a6 6 0 0 0-1.8-4.3"/>',
     scissors: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/>'
   };
-  const MOD_ICONS = [
-    '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
-    '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-    '<path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/>',
-    '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M10 10h4v4h-4z"/>',
-    '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.4A8 8 0 1 1 20 12z"/>',
-    '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
-    '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
-    '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M8 10.5h5M10.5 8v5"/>',
-    '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13.5h.01M15 13.5h.01M9.5 17h5"/>',
-    '<path d="M9 3h6M10 3v6.5L4.5 19a1 1 0 0 0 .9 1.5h13.2a1 1 0 0 0 .9-1.5L14 9.5V3M7.5 15h9"/>',
-    '<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.5-.5-.5-2.5z"/>',
-    '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>',
-    '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6zM9 12l2 2 4-4"/>',
-    '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 14.5 6.5 12c1-4.5 5.5-9 13.5-9 0 8-4.5 12.5-9 13.5zM15 9h.01"/>'
-  ];
-  const HUES = [212, 4, 142, 268, 42, 330, 186, 24, 96, 288, 160, 12, 228, 52];
+  // Each module gets its own icon and colour, keyed by id so reordering never shuffles them.
+  const MOD_STYLE = {
+    'foundations': [226, '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
+    'python-math': [262, '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'],
+    'classic-ai': [40, '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v9.6M10.6 6.8 6.2 17M13.4 6.8l4.4 10.2"/>'],
+    'machine-learning': [152, '<path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/>'],
+    'ml-in-depth': [172, '<circle cx="7" cy="8" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="8" cy="11" r="1.6"/><circle cx="16" cy="15" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="15" cy="19" r="1.6"/><path d="M3 21 21 3" stroke-dasharray="2 3"/>'],
+    'deep-learning': [276, '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M10 10h4v4h-4z"/>'],
+    'computer-vision': [198, '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
+    'nlp-sequences': [320, '<path d="M4 6h10M4 10h16M4 14h7M4 18h12"/><path d="M17 14l2 2 3-4"/>'],
+    'generative-models': [300, '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'],
+    'reinforcement-learning': [14, '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'],
+    'llms': [206, '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.4A8 8 0 1 1 20 12z"/>'],
+    'prompt-engineering': [340, '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'],
+    'llm-apis': [184, '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>'],
+    'rag': [22, '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M8 10.5h5M10.5 8v5"/>'],
+    'agents': [128, '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13.5h.01M15 13.5h.01M9.5 17h5"/>'],
+    'evals': [288, '<path d="M9 3h6M10 3v6.5L4.5 19a1 1 0 0 0 .9 1.5h13.2a1 1 0 0 0 .9-1.5L14 9.5V3M7.5 15h9"/>'],
+    'harness': [168, '<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.5-.5-.5-2.5z"/>'],
+    'finetuning-open-models': [244, '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>'],
+    'applied-ml': [92, '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 18h7M17.5 14.5v7"/>'],
+    'mlops-scaling': [214, '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>'],
+    'trustworthy-ai': [46, '<path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0zM8 21h8"/>'],
+    'production-safety': [350, '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6zM9 12l2 2 4-4"/>'],
+    'agi-career': [262, '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 14.5 6.5 12c1-4.5 5.5-9 13.5-9 0 8-4.5 12.5-9 13.5zM15 9h.01"/>']
+  };
+  const FALLBACK_ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>';
   const svg = (paths, cls = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${paths}</svg>`;
-  const tileStyle = i => { const h = HUES[i % HUES.length]; return `--tile-bg:hsl(${h} 85% 86%);--tile-b:hsl(${h} 35% 32%);--tile-fg:hsl(${h} 55% 28%)`; };
-  const tile = (m, lg) => `<span class="tile${lg ? ' lg' : ''}" style="${tileStyle(m.n - 1)}">${svg(MOD_ICONS[(m.n - 1) % MOD_ICONS.length])}</span>`;
-  const pageTile = (ico, h) => `<span class="tile" style="--tile-bg:hsl(${h} 80% 87%);--tile-b:hsl(${h} 35% 32%);--tile-fg:hsl(${h} 55% 28%)">${svg(ico)}</span>`;
+  const tileVars = h => `--tile-bg:linear-gradient(135deg,hsl(${h} 90% 62%),hsl(${(h + 40) % 360} 85% 52%));--tile-fg:#fff;--tile-soft:hsl(${h} 90% 95%);--tile-ink:hsl(${h} 70% 32%)`;
+  const tile = (m, lg) => { const [h, ico] = MOD_STYLE[m.id] || [HUES[(m.n - 1) % HUES.length], FALLBACK_ICON]; return `<span class="tile${lg ? ' lg' : ''}" style="${tileVars(h)}">${svg(ico)}</span>`; };
+  const pageTile = (ico, h) => `<span class="tile" style="${tileVars(h)}">${svg(ico)}</span>`;
   const findLesson = key => { const [mid, lid] = key.split('/'); const m = findMod(mid); const l = m && m.lessons.find(x => x.id === lid); return l ? { m, l } : null; };
   const isBm = (m, l) => P.bm.includes(lessonKey(m, l));
   const toggleBm = (m, l) => { const k = lessonKey(m, l); P.bm = isBm(m, l) ? P.bm.filter(x => x !== k) : [k].concat(P.bm); save(); };
@@ -153,8 +163,17 @@
   const readHours = Math.round(C.modules.reduce((n, m) => n + m.lessons.reduce((a, l) => a + l.mins, 0), 0) / 6) / 10;   // reading time only
 
   const START_HERE = () => [
-    [0, 0], [0, 4], [1, 0], [1, 1], [2, 0], [4, 0], [5, 0], [7, 0], [9, 0]
-  ].map(([mi, li]) => { const m = C.modules[mi]; return m && m.lessons[li] ? { m, l: m.lessons[li] } : null; }).filter(Boolean);
+    ['foundations', 0], ['foundations', 4], ['python-math', 0], ['python-math', 1], ['machine-learning', 0],
+    ['deep-learning', 0], ['llms', 0], ['prompt-engineering', 0], ['rag', 0]
+  ].map(([id, li]) => { const m = findMod(id); return m && m.lessons[li] ? { m, l: m.lessons[li] } : null; }).filter(Boolean);
+  // Roadmap phases are defined by module ids, so adding or reordering modules never breaks them.
+  const PHASES = [
+    ['Foundations', 'What AI is, the Python and maths you need, and classic AI: search, logic and planning.', ['foundations', 'python-math', 'classic-ai']],
+    ['Machine & deep learning', 'Classic ML in depth, neural networks, vision, language, generative models and reinforcement learning.', ['machine-learning', 'ml-in-depth', 'deep-learning', 'computer-vision', 'nlp-sequences', 'generative-models', 'reinforcement-learning']],
+    ['Build with LLMs', 'How LLMs work, prompting, APIs, structured output, tool use and retrieval-augmented generation.', ['llms', 'prompt-engineering', 'llm-apis', 'rag']],
+    ['Agents & reliability', 'Build agents, measure them with evals, and wrap them in the harness that makes them dependable.', ['agents', 'evals', 'harness']],
+    ['Ship, scale & grow', 'Fine-tuning, applied ML, training at scale, trustworthy and responsible AI, and your career.', ['finetuning-open-models', 'applied-ml', 'mlops-scaling', 'trustworthy-ai', 'production-safety', 'agi-career']]
+  ];
   const QUICK = [
     ['#/playground/temperature', 'Temperature demo', 'See sampling change', I.thermo, 12],
     ['#/playground/tokens', 'Token & cost calculator', 'Estimate a bill', I.coins, 42],
@@ -176,21 +195,26 @@
     const recent = P.recent.map(findLesson).filter(Boolean).slice(0, 4);
     const bms = P.bm.map(findLesson).filter(Boolean).slice(0, 4);
     const nextText = next ? (next.quiz ? `Quiz · ${next.m.title}` : next.l.title) : 'Everything complete';
-    const phases = [
-      ['Phase 1', 'Foundations', 'Modules 1–4', 'Understand AI, learn the Python and math you need, build ML intuition, and see how neural networks and transformers work.'],
-      ['Phase 2', 'Build with LLMs', 'Modules 5–8', 'Prompting, APIs, structured output, tool use, embeddings and retrieval-augmented generation.'],
-      ['Phase 3', 'Agents & reliability', 'Modules 9–11', 'Build agents, measure them with evals, and wrap them in the harness that makes them dependable.'],
-      ['Phase 4', 'Ship & grow', 'Modules 12–14', 'Fine-tune and run open models, deploy safely and responsibly, and plan your career.']
-    ];
+    const phases = PHASES.map(([name, desc, ids], k) => {
+      const ns = ids.map(findMod).filter(Boolean).map(m => m.n);
+      return [`Phase ${k + 1}`, name, ns.length ? `Modules ${Math.min(...ns)}–${Math.max(...ns)}` : '', desc];
+    }).filter(p => p[2]);
     main.innerHTML = `<div class="wrap">
       <div class="dash">
         <section>
           <div class="eyebrow"><span class="dot-live"></span><span class="mono-label">AI Engineer Path · runs in your browser</span><span class="pill-yellow">Free · no sign-up</span></div>
-          <h1 class="display">Learn AI.<span class="l2">Zero to <span class="hl">job-ready.</span></span></h1>
+          <h1 class="display">Learn AI <span class="l2">from zero to <span class="hl">job-ready</span></span></h1>
           <p class="lede">Foundations, Python, ML, LLMs, RAG, agents, evals and production — <b>one path, in order, with code that runs right here</b>, exercises with solutions, quizzes and real projects.</p>
           <div class="cta"><a class="btn" href="${href(next || flat[0])}">${svg(I.play)}${started ? 'Continue learning' : 'Start learning'}</a><a class="btn ghost" href="#/m/${C.modules[0].id}">${svg(I.book)}View curriculum</a></div>
           <div class="start-card">
             <span class="corner">${started ? 'Up next' : 'Start here'}</span>
+            <svg class="net" viewBox="0 0 220 120" aria-hidden="true">${(() => {
+              const L = [[30, [30, 60, 90]], [110, [20, 47, 74, 101]], [190, [45, 75]]];
+              let e = '', n = '';
+              for (let a = 0; a < L.length - 1; a++) for (const y1 of L[a][1]) for (const y2 of L[a + 1][1]) e += `<line x1="${L[a][0]}" y1="${y1}" x2="${L[a + 1][0]}" y2="${y2}"/>`;
+              L.forEach(([x, ys]) => ys.forEach((y, k) => { n += `<circle cx="${x}" cy="${y}" r="7" style="animation-delay:${(x / 60 + k * .3).toFixed(2)}s"/>`; }));
+              return `<g class="edges">${e}</g><g class="nodes">${n}</g>`;
+            })()}</svg>
             <div class="big-ico">${svg(I.play)}</div>
             <h2>${started ? 'Pick up where you left off' : 'Start with lesson one'}</h2>
             <p class="sub">${esc(nextText)}${next ? ` · Module ${next.m.n}` : ''}</p>
